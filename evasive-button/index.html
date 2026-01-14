@@ -28,9 +28,13 @@
                 <label for="remember">Remember me</label>
             </div>
 
-            <div class="button-placeholder">
+            <!-- Button starts here, placeholder shows after it runs away -->
+            <div class="button-placeholder" style="display: none;">
                 ← The button ran away!
             </div>
+
+            <!-- The evasive button - starts inline in the form -->
+            <button type="button" id="loginBtn" class="login-btn-inline">Log in</button>
 
             <button type="button" class="google-btn">
                 <svg class="google-icon" viewBox="0 0 24 24">
@@ -45,9 +49,6 @@
             <a href="#" class="forgot-link">Forgot your password?</a>
         </form>
     </div>
-
-    <!-- The evasive button -->
-    <button id="loginBtn">Log in</button>
 
     <script src="script.js"></script>
 </body>

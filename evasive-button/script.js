@@ -3,18 +3,18 @@
 // ============================================
 const CONFIG = {
     // Movement physics
-    baseSpeed: 3,
-    maxSpeed: 15,
-    acceleration: 0.8,
-    deceleration: 0.98,
+    baseSpeed: 2,
+    maxSpeed: 10,
+    acceleration: 0.5,
+    deceleration: 0.95,
 
     // Cursor detection
-    detectionRadius: 250,
-    panicRadius: 120,
+    detectionRadius: 150,
+    panicRadius: 60,
 
-    // Juke behavior
-    jukeChance: 0.015,
-    jukeCooldown: 400,
+    // Juke behavior (reduced for easier catching)
+    jukeChance: 0.005,
+    jukeCooldown: 1000,
 
     // Bounce
     edgePadding: 10,
@@ -31,11 +31,12 @@ const CONFIG = {
 const state = {
     x: 0,
     y: 0,
-    vx: CONFIG.baseSpeed,
-    vy: CONFIG.baseSpeed,
+    vx: 0,
+    vy: 0,
     lastJukeTime: 0,
     isTrapped: false,
-    isCaught: false
+    isCaught: false,
+    gameStarted: false
 };
 
 const cursor = {
@@ -80,6 +81,8 @@ class PhysicsEngine {
     }
 
     update() {
+        if (!state.gameStarted) return;
+
         // Apply velocity
         state.x += state.vx;
         state.y += state.vy;
@@ -117,8 +120,10 @@ class PhysicsEngine {
     onResize() {
         this.bounds = this.calculateBounds();
         // Keep button in bounds after resize
-        state.x = Math.max(this.bounds.minX, Math.min(this.bounds.maxX, state.x));
-        state.y = Math.max(this.bounds.minY, Math.min(this.bounds.maxY, state.y));
+        if (state.gameStarted) {
+            state.x = Math.max(this.bounds.minX, Math.min(this.bounds.maxX, state.x));
+            state.y = Math.max(this.bounds.minY, Math.min(this.bounds.maxY, state.y));
+        }
     }
 }
 
@@ -131,6 +136,8 @@ class EvasionSystem {
     }
 
     update() {
+        if (!state.gameStarted) return;
+
         const buttonCenter = CollisionDetector.getCenter(this.button);
         const distance = CollisionDetector.distance(
             buttonCenter.x, buttonCenter.y,
@@ -151,7 +158,7 @@ class EvasionSystem {
 
         // Intensity based on proximity
         const intensity = 1 - (distance / CONFIG.detectionRadius);
-        const panicMultiplier = distance < CONFIG.panicRadius ? 2.5 : 1;
+        const panicMultiplier = distance < CONFIG.panicRadius ? 1.8 : 1;
 
         // Direction away from cursor
         const dx = buttonCenter.x - cursor.x;
@@ -208,8 +215,8 @@ class EvasionSystem {
     }
 
     performJuke() {
-        // Random angle (45-135 degrees)
-        const angle = (Math.random() * 90 + 45) * (Math.PI / 180);
+        // Smaller angle change (20-45 degrees) for easier prediction
+        const angle = (Math.random() * 25 + 20) * (Math.PI / 180);
         const direction = Math.random() < 0.5 ? 1 : -1;
 
         const cos = Math.cos(angle * direction);
@@ -218,8 +225,8 @@ class EvasionSystem {
         const newVx = state.vx * cos - state.vy * sin;
         const newVy = state.vx * sin + state.vy * cos;
 
-        state.vx = newVx * 1.3;
-        state.vy = newVy * 1.3;
+        state.vx = newVx;
+        state.vy = newVy;
 
         this.capSpeed();
     }
@@ -231,24 +238,43 @@ class EvasionSystem {
 class CatchMeGame {
     constructor() {
         this.button = document.getElementById('loginBtn');
+        this.placeholder = document.querySelector('.button-placeholder');
         this.physics = new PhysicsEngine(this.button);
         this.evasion = new EvasionSystem(this.button);
         this.running = true;
 
-        this.initializePosition();
         this.bindEvents();
         this.gameLoop();
     }
 
-    initializePosition() {
-        const bounds = this.physics.bounds;
-        state.x = bounds.minX + Math.random() * (bounds.maxX - bounds.minX);
-        state.y = bounds.minY + Math.random() * (bounds.maxY - bounds.minY);
+    startGame() {
+        if (state.gameStarted) return;
 
-        // Random initial direction
+        state.gameStarted = true;
+
+        // Get current button position before changing to absolute
+        const buttonRect = this.button.getBoundingClientRect();
+        state.x = buttonRect.left;
+        state.y = buttonRect.top;
+
+        // Switch button to evasive mode (absolute positioning)
+        this.button.classList.remove('login-btn-inline');
+        this.button.classList.add('evasive');
+
+        // Set initial position
+        this.button.style.left = `${state.x}px`;
+        this.button.style.top = `${state.y}px`;
+
+        // Show the placeholder message
+        this.placeholder.style.display = 'flex';
+
+        // Recalculate bounds now that button is absolute
+        this.physics.bounds = this.physics.calculateBounds();
+
+        // Give initial velocity in a random direction
         const angle = Math.random() * Math.PI * 2;
-        state.vx = Math.cos(angle) * CONFIG.baseSpeed;
-        state.vy = Math.sin(angle) * CONFIG.baseSpeed;
+        state.vx = Math.cos(angle) * CONFIG.baseSpeed * 2;
+        state.vy = Math.sin(angle) * CONFIG.baseSpeed * 2;
     }
 
     bindEvents() {
@@ -271,9 +297,13 @@ class CatchMeGame {
             this.physics.onResize();
         });
 
-        // Victory!
+        // Button click handler
         this.button.addEventListener('click', () => {
-            if (!state.isCaught) {
+            if (!state.gameStarted) {
+                // First click - start the evasion game
+                this.startGame();
+            } else if (!state.isCaught) {
+                // Game is running and button was caught!
                 this.onButtonCaught();
             }
         });
@@ -291,9 +321,12 @@ class CatchMeGame {
     onButtonCaught() {
         state.isCaught = true;
         this.running = false;
-        this.button.textContent = '🎉 You caught me!';
+        this.button.textContent = 'You caught me!';
         this.button.classList.remove('fleeing');
         this.button.classList.add('caught');
+
+        // Hide the placeholder
+        this.placeholder.style.display = 'none';
 
         // Could trigger form submission here
         console.log('Victory! Form would submit now.');
