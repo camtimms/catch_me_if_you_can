@@ -3,18 +3,20 @@
 // ============================================
 const CONFIG = {
     speed: 3,
-    logoSize: 100,
-    cornerThreshold: 15,
+    logoWidth: 150,
+    logoHeight: 65, // DVD logo aspect ratio
+    cornerThreshold: 20,
+    // Colors with their corresponding CSS filter values
     colors: [
-        '#e63946', // Red
-        '#f4a261', // Orange
-        '#e9c46a', // Yellow
-        '#2a9d8f', // Teal
-        '#264653', // Dark blue
-        '#9b5de5', // Purple
-        '#f15bb5', // Pink
-        '#00bbf9', // Cyan
-        '#00f5d4', // Mint
+        { name: 'Red', filter: 'brightness(0) saturate(100%) invert(27%) sepia(94%) saturate(2256%) hue-rotate(337deg) brightness(91%) contrast(95%)' },
+        { name: 'Orange', filter: 'brightness(0) saturate(100%) invert(68%) sepia(52%) saturate(512%) hue-rotate(342deg) brightness(99%) contrast(92%)' },
+        { name: 'Yellow', filter: 'brightness(0) saturate(100%) invert(83%) sepia(46%) saturate(405%) hue-rotate(357deg) brightness(103%) contrast(87%)' },
+        { name: 'Green', filter: 'brightness(0) saturate(100%) invert(55%) sepia(82%) saturate(392%) hue-rotate(107deg) brightness(96%) contrast(87%)' },
+        { name: 'Cyan', filter: 'brightness(0) saturate(100%) invert(67%) sepia(97%) saturate(1664%) hue-rotate(152deg) brightness(101%) contrast(101%)' },
+        { name: 'Blue', filter: 'brightness(0) saturate(100%) invert(35%) sepia(96%) saturate(1399%) hue-rotate(200deg) brightness(94%) contrast(93%)' },
+        { name: 'Purple', filter: 'brightness(0) saturate(100%) invert(43%) sepia(96%) saturate(1839%) hue-rotate(243deg) brightness(96%) contrast(91%)' },
+        { name: 'Pink', filter: 'brightness(0) saturate(100%) invert(51%) sepia(95%) saturate(1752%) hue-rotate(305deg) brightness(99%) contrast(94%)' },
+        { name: 'White', filter: 'brightness(0) saturate(100%) invert(100%)' },
     ]
 };
 
@@ -28,7 +30,8 @@ const state = {
     vy: CONFIG.speed,
     currentColorIndex: 0,
     cornerHit: false,
-    edgeHits: 0
+    edgeHits: 0,
+    gameStarted: false
 };
 
 // ============================================
@@ -43,19 +46,17 @@ class DVDLogo {
         this.corners = document.querySelectorAll('.corner');
 
         this.bounds = this.calculateBounds();
-        this.running = true;
+        this.running = false;
 
-        this.initializePosition();
         this.bindEvents();
-        this.gameLoop();
     }
 
     calculateBounds() {
         return {
             minX: 0,
-            maxX: window.innerWidth - CONFIG.logoSize,
+            maxX: window.innerWidth - CONFIG.logoWidth,
             minY: 0,
-            maxY: window.innerHeight - CONFIG.logoSize
+            maxY: window.innerHeight - CONFIG.logoHeight
         };
     }
 
@@ -80,10 +81,38 @@ class DVDLogo {
         });
 
         this.loginBtn.addEventListener('click', () => {
-            if (state.cornerHit) {
+            if (!state.gameStarted) {
+                // First click - start the DVD game
+                this.startGame();
+            } else if (state.cornerHit) {
+                // Corner was hit - allow login
                 this.onLogin();
             }
         });
+    }
+
+    startGame() {
+        state.gameStarted = true;
+        this.running = true;
+
+        // Show DVD logo
+        this.logo.classList.add('active');
+
+        // Show corner indicators
+        this.corners.forEach(c => c.style.display = 'block');
+
+        // Show hit counter
+        this.hitCounter.style.display = 'block';
+
+        // Update button and instruction
+        this.loginBtn.textContent = 'Waiting for DVD logo to hit corner...';
+        this.loginBtn.classList.remove('enabled');
+        this.loginBtn.classList.add('waiting');
+        this.instruction.textContent = 'Watch the DVD logo bounce around. When it hits a corner, you can log in!';
+
+        // Initialize position and start animation
+        this.initializePosition();
+        this.gameLoop();
     }
 
     gameLoop() {
@@ -174,33 +203,9 @@ class DVDLogo {
     }
 
     applyColor() {
-        const color = CONFIG.colors[state.currentColorIndex];
-        this.logo.style.color = color;
-
-        // Apply color filter to the image
+        const colorObj = CONFIG.colors[state.currentColorIndex];
         const img = this.logo.querySelector('img');
-        img.style.filter = `drop-shadow(0 0 15px ${color})`;
-
-        // Tint the image using CSS filter
-        // We'll use a combination of filters to colorize
-        const hue = this.getHueFromColor(color);
-        img.style.filter = `drop-shadow(0 0 20px ${color}) hue-rotate(${hue}deg) saturate(1.5)`;
-    }
-
-    getHueFromColor(hexColor) {
-        // Convert hex to hue rotation (approximate)
-        const colorHues = {
-            '#e63946': 0,      // Red
-            '#f4a261': 30,     // Orange
-            '#e9c46a': 45,     // Yellow
-            '#2a9d8f': 170,    // Teal
-            '#264653': 200,    // Dark blue
-            '#9b5de5': 270,    // Purple
-            '#f15bb5': 320,    // Pink
-            '#00bbf9': 195,    // Cyan
-            '#00f5d4': 165,    // Mint
-        };
-        return colorHues[hexColor] || 0;
+        img.style.filter = colorObj.filter;
     }
 
     updateHitCounter() {
@@ -215,8 +220,10 @@ class DVDLogo {
         cornerEl.classList.add('hit', 'celebrating');
 
         // Update UI
+        this.loginBtn.classList.remove('waiting');
         this.loginBtn.classList.add('enabled');
         this.loginBtn.disabled = false;
+        this.loginBtn.textContent = 'Log in';
         this.instruction.textContent = 'CORNER HIT! You can now log in!';
         this.instruction.classList.add('success');
         this.hitCounter.textContent = `Corner hit after ${state.edgeHits} edge bounces!`;

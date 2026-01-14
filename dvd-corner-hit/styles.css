@@ -163,15 +163,18 @@ body {
 /* THE DVD LOGO */
 #dvdLogo {
     position: absolute;
-    z-index: 5;
+    z-index: 1000;
     pointer-events: none;
-    transition: filter 0.1s;
+    display: none;
+}
+
+#dvdLogo.active {
+    display: block;
 }
 
 #dvdLogo img {
-    width: 100px;
+    width: 150px;
     height: auto;
-    filter: drop-shadow(0 0 10px currentColor);
 }
 
 /* Corner indicators */
@@ -181,6 +184,7 @@ body {
     height: 60px;
     border: 3px dashed rgba(255, 255, 255, 0.3);
     z-index: 1;
+    display: none;
 }
 
 .corner.top-left {
@@ -228,6 +232,13 @@ body {
     border-radius: 20px;
     font-size: 14px;
     z-index: 100;
+    display: none;
+}
+
+/* Waiting state for button */
+.login-btn.waiting {
+    background-color: #ccc;
+    cursor: wait;
 }
 
 /* Corner hit celebration */
