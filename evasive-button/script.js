@@ -239,18 +239,28 @@ class CatchMeGame {
     constructor() {
         this.button = document.getElementById('loginBtn');
         this.placeholder = document.querySelector('.button-placeholder');
+        this.statsDisplay = document.getElementById('statsDisplay');
+        this.soundToggle = document.getElementById('soundToggle');
         this.physics = new PhysicsEngine(this.button);
         this.evasion = new EvasionSystem(this.button);
         this.running = true;
 
+        // Initialize scoring and sound
+        this.scoreTracker = new ScoreTracker('Evasive Button');
+        this.soundEffects = new SoundEffects();
+
         this.bindEvents();
         this.gameLoop();
+        this.startStatsUpdate();
     }
 
     startGame() {
         if (state.gameStarted) return;
 
         state.gameStarted = true;
+
+        // Start scoring
+        this.scoreTracker.start();
 
         // Get current button position before changing to absolute
         const buttonRect = this.button.getBoundingClientRect();
@@ -265,8 +275,9 @@ class CatchMeGame {
         this.button.style.left = `${state.x}px`;
         this.button.style.top = `${state.y}px`;
 
-        // Show the placeholder message
+        // Show the placeholder message and stats
         this.placeholder.style.display = 'flex';
+        this.statsDisplay.style.display = 'flex';
 
         // Recalculate bounds now that button is absolute
         this.physics.bounds = this.physics.calculateBounds();
@@ -304,8 +315,16 @@ class CatchMeGame {
                 this.startGame();
             } else if (!state.isCaught) {
                 // Game is running and button was caught!
+                this.scoreTracker.incrementAttempts();
                 this.onButtonCaught();
             }
+        });
+
+        // Sound toggle
+        this.soundToggle.addEventListener('click', () => {
+            const enabled = this.soundEffects.toggle();
+            this.soundToggle.textContent = enabled ? '🔊 Sound ON' : '🔇 Sound OFF';
+            this.soundToggle.classList.toggle('muted', !enabled);
         });
     }
 
@@ -328,8 +347,23 @@ class CatchMeGame {
         // Hide the placeholder
         this.placeholder.style.display = 'none';
 
-        // Could trigger form submission here
-        console.log('Victory! Form would submit now.');
+        // Complete scoring and play success sound
+        const finalScore = this.scoreTracker.complete();
+        this.soundEffects.playCatch();
+
+        setTimeout(() => {
+            const message = `Victory! Button caught!\n\nStats:\n- Time: ${this.scoreTracker.formatTime(finalScore.time)}\n- Attempts: ${finalScore.attempts}`;
+            alert(message);
+        }, 500);
+    }
+
+    startStatsUpdate() {
+        setInterval(() => {
+            if (state.gameStarted && !state.isCaught) {
+                const stats = this.scoreTracker.getStats();
+                this.statsDisplay.textContent = `Time: ${this.scoreTracker.formatTime(stats.time)} | Attempts: ${stats.attempts}`;
+            }
+        }, 100);
     }
 }
 

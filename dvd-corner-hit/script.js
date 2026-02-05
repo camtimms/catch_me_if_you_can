@@ -43,12 +43,19 @@ class DVDLogo {
         this.loginBtn = document.getElementById('loginBtn');
         this.instruction = document.getElementById('instruction');
         this.hitCounter = document.getElementById('hitCounter');
+        this.statsDisplay = document.getElementById('statsDisplay');
+        this.soundToggle = document.getElementById('soundToggle');
         this.corners = document.querySelectorAll('.corner');
 
         this.bounds = this.calculateBounds();
         this.running = false;
 
+        // Initialize scoring and sound
+        this.scoreTracker = new ScoreTracker('DVD Corner Hit');
+        this.soundEffects = new SoundEffects();
+
         this.bindEvents();
+        this.startStatsUpdate();
     }
 
     calculateBounds() {
@@ -89,11 +96,21 @@ class DVDLogo {
                 this.onLogin();
             }
         });
+
+        // Sound toggle
+        this.soundToggle.addEventListener('click', () => {
+            const enabled = this.soundEffects.toggle();
+            this.soundToggle.textContent = enabled ? '🔊 Sound ON' : '🔇 Sound OFF';
+            this.soundToggle.classList.toggle('muted', !enabled);
+        });
     }
 
     startGame() {
         state.gameStarted = true;
         this.running = true;
+
+        // Start scoring
+        this.scoreTracker.start();
 
         // Show DVD logo
         this.logo.classList.add('active');
@@ -101,8 +118,9 @@ class DVDLogo {
         // Show corner indicators
         this.corners.forEach(c => c.style.display = 'block');
 
-        // Show hit counter
+        // Show hit counter and stats
         this.hitCounter.style.display = 'block';
+        this.statsDisplay.style.display = 'block';
 
         // Update button and instruction
         this.loginBtn.textContent = 'Waiting for DVD logo to hit corner...';
@@ -185,6 +203,7 @@ class DVDLogo {
             state.edgeHits++;
             this.changeColor();
             this.updateHitCounter();
+            this.soundEffects.playBounce();
         }
 
         // Handle corner hit - enable login!
@@ -200,6 +219,7 @@ class DVDLogo {
     changeColor() {
         state.currentColorIndex = (state.currentColorIndex + 1) % CONFIG.colors.length;
         this.applyColor();
+        this.soundEffects.playColorChange();
     }
 
     applyColor() {
@@ -219,6 +239,9 @@ class DVDLogo {
         const cornerEl = document.querySelector(`.corner.${corner}`);
         cornerEl.classList.add('hit', 'celebrating');
 
+        // Play celebration sound
+        this.soundEffects.playCornerHit();
+
         // Update UI
         this.loginBtn.classList.remove('waiting');
         this.loginBtn.classList.add('enabled');
@@ -236,9 +259,23 @@ class DVDLogo {
         this.running = false;
         this.loginBtn.textContent = 'Logging in...';
 
+        // Complete scoring
+        const finalScore = this.scoreTracker.complete();
+        this.soundEffects.playSuccess();
+
         setTimeout(() => {
-            alert('Login successful! (This is a demo)');
+            const message = `Login successful!\n\nStats:\n- Time: ${this.scoreTracker.formatTime(finalScore.time)}\n- Edge bounces: ${state.edgeHits}`;
+            alert(message);
         }, 500);
+    }
+
+    startStatsUpdate() {
+        setInterval(() => {
+            if (state.gameStarted && !state.cornerHit) {
+                const stats = this.scoreTracker.getStats();
+                this.statsDisplay.textContent = `Time: ${this.scoreTracker.formatTime(stats.time)} | Edge hits: ${state.edgeHits}`;
+            }
+        }, 1000);
     }
 }
 

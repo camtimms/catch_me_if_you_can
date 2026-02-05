@@ -3,45 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shepherd Mode - Coming Soon</title>
+    <title>Shepherd Mode - Sign In</title>
     <link rel="icon" type="image/png" href="holberton-logo.png">
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: #f0f0f0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            gap: 20px;
-        }
-        .logo {
-            width: 80px;
-        }
-        h1 {
-            color: #333;
-            margin: 0;
-        }
-        p {
-            color: #666;
-            max-width: 400px;
-            text-align: center;
-            line-height: 1.6;
-        }
-        a {
-            color: #e63946;
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
+    <script src="../shared-utils.js"></script>
 </head>
 <body>
-    <img src="holberton-logo.png" alt="Logo" class="logo">
-    <h1>Shepherd Mode</h1>
-    <p>
-        Coming soon! Herd the login button into a pen to sign in.
-        <br><br>
-        <a href="../evasive-button/index.html">Try the Evasive Button</a> |
-        <a href="../dvd-corner-hit/index.html">Try DVD Corner Hit</a>
-    </p>
+    <!-- Hazards - moving obstacles -->
+    <div class="hazard" id="hazard1">⚡</div>
+    <div class="hazard" id="hazard2">🌪️</div>
+
+    <!-- The pen (corner corral) - hidden until game starts -->
+    <div class="pen" id="pen">
+        <div class="pen-fence pen-fence-top"></div>
+        <div class="pen-fence pen-fence-left"></div>
+        <div class="pen-gate">GATE</div>
+        <div class="pen-glow"></div>
+    </div>
+
+    <!-- The sheep (login button) - hidden until game starts -->
+    <!-- Sheep will be created dynamically by JavaScript -->
+
+    <!-- Instruction banner - hidden until game starts -->
+    <div class="game-instruction" id="gameInstruction">
+        Herd the sheep into the pen to log in!
+    </div>
+
+    <!-- Static login form -->
+    <div class="login-card">
+        <img src="holberton-logo.png" alt="Holberton Logo" class="logo">
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="login">Login</label>
+                <input type="text" id="login" name="login">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password">
+            </div>
+
+            <div class="remember-me">
+                <input type="checkbox" id="remember" name="remember">
+                <label for="remember">Remember me</label>
+            </div>
+
+            <!-- Placeholder shows after sheep escapes -->
+            <div class="button-placeholder" id="placeholder" style="display: none;">
+                🐑 The sheep escaped! Herd it back!
+            </div>
+
+            <!-- Stats display -->
+            <div class="stats-display" id="statsDisplay" style="display: none;">
+                Time: 0s | Sheep: 0/2 captured
+            </div>
+
+            <!-- The trigger button - starts inline -->
+            <button type="button" class="login-btn" id="loginBtn">Log in</button>
+
+            <button type="button" class="google-btn">
+                <svg class="google-icon" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                Sign in with Google
+            </button>
+
+            <a href="#" class="forgot-link">Forgot your password?</a>
+
+            <!-- Sound toggle -->
+            <button type="button" class="sound-toggle" id="soundToggle">🔊 Sound ON</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>

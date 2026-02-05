@@ -94,6 +94,41 @@ body {
     font-size: 12px;
 }
 
+/* Stats display */
+.stats-display {
+    height: 30px;
+    margin-bottom: 15px;
+    background: rgba(230, 57, 70, 0.1);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e63946;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Sound toggle button */
+.sound-toggle {
+    margin-top: 15px;
+    padding: 8px 16px;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.sound-toggle:hover {
+    background: #e9ecef;
+}
+
+.sound-toggle.muted {
+    background: #ffebee;
+    color: #c62828;
+}
+
 /* Google sign in button */
 .google-btn {
     width: 100%;

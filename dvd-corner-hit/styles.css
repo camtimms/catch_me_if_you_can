@@ -235,6 +235,42 @@ body {
     display: none;
 }
 
+/* Stats display */
+.stats-display {
+    position: fixed;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(230, 57, 70, 0.9);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 15px;
+    font-size: 12px;
+    z-index: 100;
+    display: none;
+}
+
+/* Sound toggle button */
+.sound-toggle {
+    margin-top: 15px;
+    padding: 8px 16px;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.sound-toggle:hover {
+    background: #e9ecef;
+}
+
+.sound-toggle.muted {
+    background: #ffebee;
+    color: #c62828;
+}
+
 /* Waiting state for button */
 .login-btn.waiting {
     background-color: #ccc;

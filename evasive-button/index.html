@@ -6,6 +6,7 @@
     <title>Sign In - If You Can</title>
     <link rel="icon" type="image/png" href="holberton-logo.png">
     <link rel="stylesheet" href="styles.css">
+    <script src="../shared-utils.js"></script>
 </head>
 <body>
     <!-- Static login form -->
@@ -33,6 +34,11 @@
                 ← The button ran away!
             </div>
 
+            <!-- Stats display -->
+            <div class="stats-display" id="statsDisplay" style="display: none;">
+                Time: 0s | Attempts: 0
+            </div>
+
             <!-- The evasive button - starts inline in the form -->
             <button type="button" id="loginBtn" class="login-btn-inline">Log in</button>
 
@@ -47,6 +53,9 @@
             </button>
 
             <a href="#" class="forgot-link">Forgot your password?</a>
+
+            <!-- Sound toggle -->
+            <button type="button" class="sound-toggle" id="soundToggle">🔊 Sound ON</button>
         </form>
     </div>
 

@@ -6,6 +6,7 @@
     <title>DVD Corner Hit - Sign In</title>
     <link rel="icon" type="image/png" href="holberton-logo.png">
     <link rel="stylesheet" href="styles.css">
+    <script src="../shared-utils.js"></script>
 </head>
 <body>
     <!-- Corner indicators -->
@@ -14,8 +15,9 @@
     <div class="corner bottom-left"></div>
     <div class="corner bottom-right"></div>
 
-    <!-- Hit counter -->
+    <!-- Hit counter and stats -->
     <div class="hit-counter" id="hitCounter">Edge hits: 0 | Waiting for corner hit...</div>
+    <div class="stats-display" id="statsDisplay">Time: 0s | Click to start</div>
 
     <!-- The bouncing DVD logo -->
     <div id="dvdLogo">
@@ -62,6 +64,9 @@
         <div class="instruction" id="instruction">
             Click "Log in" to begin...
         </div>
+
+        <!-- Sound toggle -->
+        <button type="button" class="sound-toggle" id="soundToggle">🔊 Sound ON</button>
     </div>
 
     <script src="script.js"></script>

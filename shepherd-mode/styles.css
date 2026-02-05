@@ -1,0 +1,541 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #90c695;
+    background-image:
+        radial-gradient(circle at 20% 80%, #7ab580 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, #a8d4ac 0%, transparent 50%);
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Form card */
+.login-card {
+    background: white;
+    padding: 40px 50px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    z-index: 10;
+}
+
+/* Logo */
+.logo {
+    width: 60px;
+    height: auto;
+    margin-bottom: 30px;
+}
+
+/* Form group */
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+    font-size: 14px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #e63946;
+}
+
+/* Remember me checkbox */
+.remember-me {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.remember-me input[type="checkbox"] {
+    margin-right: 8px;
+    width: 16px;
+    height: 16px;
+}
+
+.remember-me label {
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+}
+
+/* Button placeholder */
+.button-placeholder {
+    height: 44px;
+    margin-bottom: 20px;
+    border: 2px dashed #ddd;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 13px;
+    background: #fef3c7;
+}
+
+/* Stats display */
+.stats-display {
+    height: 30px;
+    margin-bottom: 15px;
+    background: rgba(34, 197, 94, 0.1);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #22c55e;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Sound toggle button */
+.sound-toggle {
+    margin-top: 15px;
+    padding: 8px 16px;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.sound-toggle:hover {
+    background: #e9ecef;
+}
+
+.sound-toggle.muted {
+    background: #ffebee;
+    color: #c62828;
+}
+
+/* Stats display */
+.stats-display {
+    height: 30px;
+    margin-bottom: 15px;
+    background: rgba(34, 197, 94, 0.1);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #22c55e;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Sound toggle button */
+.sound-toggle {
+    margin-top: 15px;
+    padding: 8px 16px;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.sound-toggle:hover {
+    background: #e9ecef;
+}
+
+.sound-toggle.muted {
+    background: #ffebee;
+    color: #c62828;
+}
+
+/* Login button - inline state */
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    background-color: #e63946;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    box-shadow: 0 2px 8px rgba(230, 57, 70, 0.3);
+}
+
+.login-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(230, 57, 70, 0.4);
+}
+
+/* Google sign in button */
+.google-btn {
+    width: 100%;
+    padding: 12px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background-color 0.2s;
+}
+
+.google-btn:hover {
+    background-color: #f8f8f8;
+}
+
+.google-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* Forgot password link */
+.forgot-link {
+    display: block;
+    margin-top: 25px;
+    color: #e63946;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+/* ============================================ */
+/* THE PEN - Corner corral for the sheep */
+/* ============================================ */
+.pen {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 180px;
+    height: 180px;
+    display: none;
+    z-index: 50;
+}
+
+.pen.active {
+    display: block;
+}
+
+.pen-glow {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border-radius: 15px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.pen-fence {
+    position: absolute;
+    background: repeating-linear-gradient(
+        90deg,
+        #8B4513 0px,
+        #8B4513 8px,
+        #A0522D 8px,
+        #A0522D 10px
+    );
+    box-shadow:
+        inset 0 2px 4px rgba(0,0,0,0.3),
+        0 2px 4px rgba(0,0,0,0.2);
+}
+
+.pen-fence-top {
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 12px;
+    border-radius: 6px;
+}
+
+.pen-fence-left {
+    top: 0;
+    left: 0;
+    width: 12px;
+    height: 100%;
+    border-radius: 6px;
+    background: repeating-linear-gradient(
+        0deg,
+        #8B4513 0px,
+        #8B4513 8px,
+        #A0522D 8px,
+        #A0522D 10px
+    );
+}
+
+.pen-gate {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 80px;
+    height: 24px;
+    background: linear-gradient(180deg, #DEB887 0%, #D2691E 100%);
+    border: 3px solid #8B4513;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+    color: #5D3A1A;
+    letter-spacing: 2px;
+}
+
+/* Enhanced pen glows when sheep is near */
+.pen.sheep-near .pen-glow {
+    opacity: 1;
+    background: radial-gradient(circle, rgba(74, 222, 128, 0.3) 0%, rgba(74, 222, 128, 0.1) 70%, transparent 100%);
+    animation: penPulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes penPulse {
+    from {
+        box-shadow: 0 0 20px rgba(74, 222, 128, 0.4);
+        transform: scale(1);
+    }
+    to {
+        box-shadow: 0 0 40px rgba(74, 222, 128, 0.8);
+        transform: scale(1.05);
+    }
+}
+
+/* Pen celebrates when sheep is caught */
+.pen.success {
+    animation: penSuccess 0.8s ease-out;
+}
+
+.pen.success .pen-glow {
+    opacity: 1;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.5) 0%, rgba(255, 215, 0, 0.2) 70%, transparent 100%);
+}
+
+@keyframes penSuccess {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.15) rotate(2deg); }
+    50% { transform: scale(1.1) rotate(-1deg); }
+    75% { transform: scale(1.05) rotate(1deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+/* ============================================ */
+/* THE SHEEP (the login button in disguise) */
+/* ============================================ */
+.sheep {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    cursor: pointer;
+    z-index: 100;
+    display: none;
+    transition: transform 0.1s ease;
+}
+
+.sheep.active {
+    display: block;
+}
+
+.sheep img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.sheep-label {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #e63946;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Sheep fleeing state */
+.sheep.fleeing {
+    animation: sheepPanic 0.2s ease-in-out infinite;
+}
+
+@keyframes sheepPanic {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+}
+
+/* Sheep caught state */
+.sheep.caught {
+    animation: sheepHappy 0.5s ease-out;
+}
+
+.sheep.caught .sheep-label {
+    background: #22c55e;
+}
+
+@keyframes sheepHappy {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* ============================================ */
+/* GAME INSTRUCTION BANNER */
+/* ============================================ */
+.game-instruction {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 200;
+    display: none;
+}
+
+.game-instruction.active {
+    display: block;
+}
+
+.game-instruction.success {
+    background: #22c55e;
+}
+
+/* ============================================ */
+/* HAZARDS - Moving obstacles */
+/* ============================================ */
+.hazard {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    display: none;
+    z-index: 75;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 0, 0, 0.1);
+    border: 2px solid rgba(255, 0, 0, 0.3);
+    animation: hazardFloat 3s ease-in-out infinite;
+    user-select: none;
+    pointer-events: none;
+}
+
+.hazard.active {
+    display: flex;
+}
+
+@keyframes hazardFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(180deg); }
+}
+
+.hazard.hit {
+    animation: hazardHit 0.5s ease-out;
+}
+
+@keyframes hazardHit {
+    0% { transform: scale(1); background: rgba(255, 0, 0, 0.1); }
+    50% { transform: scale(1.5); background: rgba(255, 0, 0, 0.4); }
+    100% { transform: scale(1); background: rgba(255, 0, 0, 0.1); }
+}
+/* ============================================ */
+/* HAZARDS - Moving obstacles */
+/* ============================================ */
+.hazard {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    display: none;
+    z-index: 75;
+    font-size: 24px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 0, 0, 0.1);
+    border: 2px solid rgba(255, 0, 0, 0.3);
+    animation: hazardFloat 2s ease-in-out infinite alternate;
+}
+
+.hazard.active {
+    display: flex;
+}
+
+@keyframes hazardFloat {
+    from { transform: translateY(0px) rotate(0deg); }
+    to { transform: translateY(-10px) rotate(180deg); }
+}
+
+/* Enhanced pen glow effect */
+.pen-glow {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border-radius: 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.pen.sheep-near .pen-glow {
+    opacity: 1;
+    background: radial-gradient(circle, rgba(74, 222, 128, 0.3) 0%, rgba(74, 222, 128, 0.1) 70%, transparent 100%);
+    animation: penPulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes penPulse {
+    from {
+        box-shadow: 0 0 20px rgba(74, 222, 128, 0.4);
+        transform: scale(1);
+    }
+    to {
+        box-shadow: 0 0 40px rgba(74, 222, 128, 0.8);
+        transform: scale(1.05);
+    }
+}
+
+.pen.success .pen-glow {
+    opacity: 1;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.5) 0%, rgba(255, 215, 0, 0.2) 70%, transparent 100%);
+}
